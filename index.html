@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoshima CRM</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Hoshima’s call desk</h1>
+<div><button id="exportBtn">Save JSON file</button> <label class="btn">Load JSON file<input type="file" id="importFile" accept=".json" hidden></label></div></header>
+<section data-tab="today" class="box"><h2>Today: <span id="count">0</span> of 25 calls</h2><progress id="bar" max="25" value="0"></progress><div id="checks"></div></section>
+<section data-tab="add" class="box" hidden><h2>Add a coach</h2>
+<form id="addForm">
+<input name="name" placeholder="Coach name" required>
+<input name="phone" placeholder="Phone (+44…)" required>
+<select name="type"><option>Sole trader</option><option>Limited company</option></select>
+<label><input type="checkbox" name="screened"> Checked on TPS/CTPS, not listed</label>
+<button class="primary">Add coach</button>
+</form></section>
+<section data-tab="leads" hidden><div class="tools"><input id="search" placeholder="Search name or phone"><select id="filter"><option value="">All stages</option></select></div>
+<div id="list"></div></section>
+<section data-tab="report" class="box" hidden><div id="tiles"></div><h2>Coach report</h2><div class="scroll"><table id="coachTable"></table></div>
+<button id="coachCsv">Download for Excel</button>
+<h2 style="margin-top:18px">Daily report</h2><div class="scroll"><table id="dayTable"></table></div>
+<button id="dayCsv">Download for Excel</button></section>
+<nav><button class="on" data-go="today">🏠 Today</button><button data-go="leads">👥 Coaches</button><button data-go="add">➕ Add</button><button data-go="report">📊 Report</button></nav>
+<script src="app.js"></script></body></html>
